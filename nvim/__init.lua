@@ -1,0 +1,2 @@
+require("tatal")
+print("hello")

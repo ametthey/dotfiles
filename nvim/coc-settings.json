@@ -1,0 +1,8 @@
+{
+  "coc.preferences.formatOnSave": false,
+  "volar.enable": false,
+  "eslint.autoFixOnSave": false,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": false
+  }
+}
