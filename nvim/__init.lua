@@ -1,2 +1,0 @@
-require("tatal")
-print("hello")

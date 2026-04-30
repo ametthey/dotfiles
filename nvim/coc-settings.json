@@ -1,9 +1,0 @@
-{
-  "coc.preferences.formatOnSave": false,
-  "volar.enable": false,
-  "vetur.validation.template": false,
-  "eslint.autoFixOnSave": false,
-  "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": false
-  }
-}

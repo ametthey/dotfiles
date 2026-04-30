@@ -1,36 +1,37 @@
-source ~/.config/nvim/vim-plug/plugins.vim " Plugins Settings
-source ~/.config/nvim/general/settings.vim " General Settings
-source ~/.config/nvim/general/keymappings.vim " Keymappings Settings
-source ~/.config/nvim/conf-plug/cocnvim.vim
+source ~/.config/nvim/vim-plug/plugins.vim
+source ~/.config/nvim/general/abbreviations.vim
+source ~/.config/nvim/general/settings.vim
+source ~/.config/nvim/general/keymappings.vim
 source ~/.config/nvim/conf-plug/emmet.vim
 source ~/.config/nvim/conf-plug/gutentags.vim
 source ~/.config/nvim/conf-plug/fzf.vim
 source ~/.config/nvim/conf-plug/indentline.vim
 source ~/.config/nvim/conf-plug/oil.vim
 source ~/.config/nvim/conf-plug/airline.vim
+source ~/.config/nvim/conf-plug/toggleterm.vim
+source ~/.config/nvim/conf-plug/legendary.vim
 source ~/.config/nvim/conf-plug/vim-plug.vim
-source ~/.config/nvim/conf-plug/volar.vim
+source ~/.config/nvim/conf-plug/solarized.vim
+source ~/.config/nvim/conf-plug/lsp-config.lua
+source ~/.config/nvim/conf-plug/tailwind.vim
 
 " La source
 " https://smarttech101.com/organizing-neovim-configuration-files
 
-highlight CursorLine term=NONE cterm=NONE ctermbg=236 ctermfg=NONE
-hi CursorLineNr cterm=NONE ctermbg=236 ctermfg=7
-
-" Autoload vim after save
-autocmd! BufWritePost $MYVIMRC source %
-
 " -- Colorscheme -- "
 set background=dark
-colorscheme solarized
+colorscheme solarized-flat
+
 
 let mapleader=","
 " Quitter le mode insertion avec jj
 inoremap jj <Esc>
 " Quitter file saved
 nnoremap ZZ :q<CR>
-" Supprime les espaces (trailing) à la sauvegarde du fichier
-autocmd BufWritePre * :%s/\s\+$//e
+
+nnoremap <leader>s :source $MYVIMRC<CR>
+
+
 
 " -- Navigation -- "
 " Move to the left window
@@ -81,6 +82,8 @@ tnoremap <Esc> <C-\><C-N>
 nnoremap <leader>tv :vsplit \| terminal<CR>i
 nnoremap <leader>ts <C-W>L
 
+nnoremap <leader>y "+y
+
 " -- Launches -- "
 "  Ouvrir Wezterm config in new tab
 nnoremap <leader>lw :tabnew /mnt/c/Users/amett/.wezterm.lua<cr>
@@ -95,7 +98,6 @@ nnoremap <leader>lf :tabnew ~/.config/nvim/general/settings.vim<cr>
 nnoremap <leader>pi :PlugInstall<CR>
 " Désinstaller un plugin
 nnoremap <leader>pu :PlugClean<CR>
-
 
 
 " -- Taboo -- "
