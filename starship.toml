@@ -1,0 +1,106 @@
+# Configuration Starship pour WSL + wezterm + solarized
+
+format = """
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_status\
+$character"""
+# $line_break\
+
+# Délai avant de mettre à jour (en ms)
+command_timeout = 500
+
+# ===== UTILISATEUR =====
+[username]
+show_always = false
+format = "[$user]($style) "
+style_user = "bold green"
+style_root = "bold red"
+
+# ===== HOSTNAME =====
+[hostname]
+ssh_only = false
+format = "[@$hostname]($style) "
+style = "bold cyan"
+disabled = true
+
+# ===== RÉPERTOIRE =====
+[directory]
+truncation_length = 3
+truncate_to_repo = true
+format = "[$path]($style)[$read_only]($read_only_style) "
+style = "bold blue"
+read_only = " 🔒"
+read_only_style = "bold red"
+home_symbol = "~"
+
+# Remplace les chemins courants
+[directory.substitutions]
+"Documents" = "📄 "
+"Downloads" = "📥 "
+"Music" = "🎵 "
+"Pictures" = "🖼️  "
+
+# ===== GIT BRANCH =====
+[git_branch]
+format = "on [$symbol$branch]($style) "
+style = "bold yellow"
+symbol = "🌱 "
+
+# ===== GIT STATUS =====
+[git_status]
+# Affichage détaillé du statut git
+format = """([\
+$conflicted\
+$deleted\
+$renamed\
+$modified\
+$untracked\
+$staged\
+$ahead_behind\
+$up_to_date\
+]($style)) """
+
+# Fichiers NON STAGÉS (modifiés mais pas git add) = ROUGE
+style = "bold red"
+conflicted = "⚠️  "
+modified = "⚡ "
+untracked = "📄 "
+deleted = "🗑️  "
+renamed = "✏️  "
+stashed = "📦 "
+# Fichiers STAGÉS (après git add) = VERT
+staged = "[✓](bold green)"
+# Commits non pushés
+ahead = "[⇡${count}](bold yellow)"
+behind = "[⇣${count}](bold cyan)"
+diverged = "[⇕⇡${ahead_count}⇣${behind_count}](bold magenta)"
+up_to_date = "[👏](bold #15e100)"
+
+disabled = false
+
+# ===== PROMPT CHARACTER =====
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[✗](bold red)"
+
+# ===== MODULES OPTIONNELS =====
+# Décommente si besoin, mais ils ralentissent un peu la prompt
+
+# Node.js
+# [nodejs]
+# disabled = false
+
+# TypeScript
+# [typescript]
+# disabled = false
+
+# Lua
+# [lua]
+# disabled = false
+
+# Docker
+# [docker_context]
+# disabled = false
