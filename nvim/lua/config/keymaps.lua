@@ -6,7 +6,10 @@ local map = vim.keymap.set
 -- Mode insertion
 map('i', 'jj', '<Esc>')
 map('n', 'ZZ', ':q<CR>')
-map('n', '<leader>s', ':luafile %<CR>')
+map('n', '<leader>s', function()
+  vim.cmd('luafile %')
+  vim.notify('Config rechargée', vim.log.levels.INFO)
+end)
 
 -- Navigation fenêtres
 map('n', '<leader>wl', '<C-W><C-H>')
