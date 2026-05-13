@@ -21,9 +21,12 @@ Chaque fichier retourne une table lazy.nvim :
 | `cmp.lua` | nvim-cmp, LuaSnip, friendly-snippets, sources cmp |
 | `nav.lua` | oil.nvim, fzf + fzf.vim |
 | `editor.lua` | vim-surround, tcomment_vim, doorboy.vim, taboo.vim, vim-multiple-cursors |
-| `ui.lua` | nvim-solarized-lua, vim-airline + themes, indentLine, nvim-web-devicons |
-| `tools.lua` | toggleterm.nvim |
+| `ui.lua` | nvim-solarized-lua, indentLine, nvim-web-devicons |
+| `lualine.lua` | lualine.nvim (statusline + tabline) |
+| `keyhelper.lua` | which-key.nvim (aide sur les keymaps) |
+| `tools.lua` | toggleterm.nvim, marks.nvim |
 | `treesitter.lua` | nvim-treesitter |
+| `claude.lua` | claudecode.nvim (intégration Claude Code) |
 
 ---
 
@@ -96,6 +99,24 @@ vim.lsp.enable({ "vue_ls", "vtsls", "lua_ls", "tailwindcss" })
 
 ---
 
+## Claude Code Integration (`lua/plugins/claude.lua`)
+
+Plugin **claudecode.nvim** pour intégration avec Claude Code via keymaps :
+
+| Touche | Action |
+|---|---|
+| `<leader>ac` | Basculer Claude Code |
+| `<leader>af` | Focus Claude |
+| `<leader>ar` | Reprendre Claude |
+| `<leader>aC` | Continuer Claude |
+| `<leader>am` | Sélectionner le modèle Claude |
+| `<leader>ab` | Ajouter buffer courant à Claude |
+| `<leader>as` | Envoyer sélection à Claude (mode visuel) |
+| `<leader>aa` | Accepter diff |
+| `<leader>ad` | Refuser diff |
+
+---
+
 ## Mappings clavier (`lua/config/keymaps.lua`)
 
 **Leader** : `,`
@@ -107,6 +128,7 @@ vim.lsp.enable({ "vue_ls", "vtsls", "lua_ls", "tailwindcss" })
 | `<leader>b` | Insérer `console.log("");` |
 | `<leader>mount` | Insérer `onMounted(() => {})` |
 | `<leader>c` | Insérer `class=""` |
+| `<leader>n` | Insérer `nnoremap <leader>` |
 
 ### Navigation fenêtres
 | Touche | Action |
@@ -175,6 +197,40 @@ vim.lsp.enable({ "vue_ls", "vtsls", "lua_ls", "tailwindcss" })
 | `<leader>bo` | Fermer tous les buffers sauf l'actif |
 | `<leader>pi` | `:Lazy sync` |
 | `<leader>pu` | `:Lazy clean` |
+| `<leader>?` | Afficher l'aide des keymaps (which-key) |
+
+### Marks (gestion des marques)
+| Touche | Action |
+|---|---|
+| `<leader>md` | Supprimer marque sur la ligne |
+| `<leader>mD` | Supprimer toutes les marques du buffer |
+| `<leader>mn` | Marque suivante |
+| `<leader>mp` | Marque précédente |
+
+### Terminal
+| Touche | Action |
+|---|---|
+| `<leader>to` | Basculer toggleterm |
+| `<leader>too` | Ouvrir toggleterm (avec count) |
+| `t` + `<Esc>` | Quitter le mode terminal |
+
+---
+
+## Which-key (`lua/plugins/keyhelper.lua`)
+
+Plugin **which-key.nvim** pour afficher l'aide contextuelle des keymaps :
+
+- **Preset** : modern (design épuré)
+- **Délai** : 200ms avant affichage
+- **Options** :
+  - Marques et registres affichés
+  - Vérification orthographe (20 suggestions)
+  - Présets activés : operators, motions, text_objects, windows, nav, z, g
+  - Fenêtre sans chevauchement avec padding et titre centré
+  - Largeur min/max : 20–50 colonnes
+  - Tri : local → order → group → alphanum → mod
+
+**Raccourci** : `<leader>?` affiche l'aide des keymaps du buffer courant.
 
 ---
 
@@ -187,9 +243,11 @@ vim.lsp.enable({ "vue_ls", "vtsls", "lua_ls", "tailwindcss" })
 ## UI
 
 - **Colorscheme** : `solarized-flat` (`nvim-solarized-lua`, italiques activées)
-- **Statusline** : `vim-airline` thème solarized, powerline fonts, tabline activée avec affichage des buffers
+- **Statusline** : `lualine.nvim` thème solarized_dark, avec mode/branch/filename/filetype/progress/location
+- **Tabline** : affichage des buffers et onglets via lualine
 - **Indentation** : `indentLine` avec caractères `|`, `¦`, `┆`, `┊`
 - **Icônes** : `nvim-web-devicons` (requis par oil.nvim)
+- **Aide keymaps** : `which-key.nvim` preset modern avec affichage sur `<leader>?`
 
 ---
 
@@ -210,6 +268,49 @@ Highlight et indentation activés.
 - Fond : **dark** (solarized)
 - Le fichier `lazy-lock.json` **doit être commité** pour reproduire l'environnement
 
+## Lualine (`lua/plugins/lualine.lua`)
+
+Plugin **lualine.nvim** remplace vim-airline pour la statusline et tabline :
+
+- **Thème** : solarized_dark
+- **Icônes** : activées (nécessite nvim-web-devicons)
+- **Sections statusline** :
+  - `lualine_a` : mode
+  - `lualine_b` : branche git
+  - `lualine_c` : nom du fichier
+  - `lualine_x` : type de fichier
+  - `lualine_y` : progression (%)
+  - `lualine_z` : localisation (ligne:colonne)
+- **Tabline** :
+  - `lualine_a` : buffers
+  - `lualine_z` : onglets
+
+---
+
+## Toggleterm (`lua/plugins/tools.lua`)
+
+Plugin **toggleterm.nvim** pour gérer les terminaux :
+
+- **Direction** : tab (ouvre dans un onglet)
+- **Taille** : 30 lignes
+- Keymaps : `<leader>to` (basculer), `<leader>too` (compté)
+
+---
+
+## Marks (`lua/plugins/tools.lua`)
+
+Plugin **marks.nvim** pour gérer les marques Vim :
+
+- `<leader>md` : supprimer marque sur la ligne
+- `<leader>mD` : supprimer tous les marques du buffer
+- `<leader>mn` : marque suivante
+- `<leader>mp` : marque précédente
+
+---
+
 ## Notes de migration
 
-L'ancienne config utilisait VimScript (`init.vim`) avec vim-plug. Elle a été entièrement réécrite en Lua avec lazy.nvim. Le fichier `autoload/__plug.vim` est un vestige de l'ancienne config et n'est plus utilisé.
+- L'ancienne config utilisait VimScript (`init.vim`) avec vim-plug, entièrement réécrite en Lua avec lazy.nvim
+- `vim-airline` a été remplacée par `lualine.nvim` (statusline plus moderne et maintenable)
+- Le fichier `autoload/__plug.vim` est un vestige de l'ancienne config et n'est plus utilisé
+- **claudecode.nvim** a été ajoutée pour intégration avec Claude Code

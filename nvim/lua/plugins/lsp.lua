@@ -44,6 +44,16 @@ return {
         root_markers = { 'package.json', '.git' },
       })
 
+      vim.lsp.config('lua_ls', {
+        settings = {
+          Lua = {
+            diagnostics = {
+              globals = { "vim" }
+            }
+          }
+        }
+      })
+
       vim.lsp.enable({ "vue_ls", "vtsls", "lua_ls", "tailwindcss", "cssls" })
     end,
   },
