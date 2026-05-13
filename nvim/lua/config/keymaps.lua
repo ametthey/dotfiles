@@ -95,11 +95,42 @@ map('n', '<leader>en', function() vim.diagnostic.jump({ count = 1 }) end)
 map('n', '<leader>ep', function() vim.diagnostic.jump({ count = -1 }) end)
 map('n', 'gf', vim.lsp.buf.definition)
 map('n', 'gr', vim.lsp.buf.references)
-map('n', 'gi', vim.lsp.buf.implementation)
+map('n', 'gw' , vim.lsp.buf.workspace_diagnostics)
+
+function ShowAllBuffers()
+  local lines = {}
+  local buffers = vim.api.nvim_list_bufs()
+  for _, buf in ipairs(buffers) do
+    if vim.api.nvim_buf_is_loaded(buf) then
+      local name = vim.api.nvim_buf_get_name(buf)
+      local modified = vim.api.nvim_get_option_value("modified", {buf = buf}) and "✎" or " "
+      local readonly = vim.api.nvim_get_option_value("readonly", {buf = buf}) and "🔒" or " "
+      table.insert(lines, string.format("Buffer %d: %s %s %s", buf, modified, readonly, name))
+    end
+  end
+  vim.notify(table.concat(lines, "\n"), vim.log.levels.INFO)
+end
+
+function ShowEmptyBuffers()
+  local buffers = vim.api.nvim_list_bufs()
+  for _, buf in ipairs(buffers) do
+    if vim.api.nvim_buf_is_loaded(buf) then
+      local name = vim.api.nvim_buf_get_name(buf)
+      local line_count = vim.api.nvim_buf_line_count(buf)
+      -- Buffer vide = sans nom et une seule ligne (vide)
+      if name == "" and line_count == 1 then
+        print(string.format("Buffer vide %d", buf))
+      end
+    end
+  end
+end
 
 -- Sessions
 map('n', '<F2>', function()
-  pcall(vim.cmd, 'wa!')
+  -- pcall(vim.cmd, 'wa!')
+  vim.cmd('wa!')
   vim.cmd('mksession! session-config.vim')
   vim.notify('Session sauvegardée', vim.log.levels.INFO)
+  ShowAllBuffers()
+  ShowEmptyBuffers()
 end, { desc = 'Sauvegarder session' })

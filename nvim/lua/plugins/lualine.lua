@@ -17,8 +17,14 @@ return {
           lualine_z = { "location" },
         },
         tabline = {
-          lualine_a = { "buffers" },
-          lualine_z = { "tabs" },
+          lualine_a = {
+            "Les Buffers",
+            "buffers",
+          },
+          lualine_z = {
+            "tabs",
+            "Les Tabs",
+          },
         },
       })
     end,

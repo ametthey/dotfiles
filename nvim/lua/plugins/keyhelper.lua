@@ -47,21 +47,25 @@ return {
       wk.setup(opts)
 
       -- Register icon sources (mini.icons first, then nvim-web-devicons)
-      wk.register({
-        icon = {
-          providers = {
-            "mini.icons",
-            "nvim-web-devicons",
-          },
-        },
-      })
+      -- wk.register({
+      --   icon = {
+      --     providers = {
+      --       "mini.icons",
+      --       "nvim-web-devicons",
+      --     },
+      --   },
+      -- })
     end,
     debug = true,
     keys = {
       {
         "<leader>?",
         function()
-          require("which-key").show({ global = false })
+          local filename = vim.fn.expand("%:t")
+          require("which-key").show({
+            global = false,
+            win = { title = filename }
+          })
         end,
         desc = "Buffer Local Keymaps (which-key)",
       },

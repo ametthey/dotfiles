@@ -1,5 +1,4 @@
 return {
-  -- Explorateur de fichiers
   {
     "stevearc/oil.nvim",
     dependencies = { "nvim-tree/nvim-web-devicons" },
