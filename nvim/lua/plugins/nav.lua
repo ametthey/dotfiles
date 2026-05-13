@@ -23,6 +23,7 @@ return {
       })
       vim.keymap.set('n', '-', ':Oil<CR>')
       vim.keymap.set('n', '<leader>-', ':tabnew<CR> :Oil<CR>')
+      vim.keymap.set('n', '<leader>o', ':vsplit<CR> :Oil<CR>')
       vim.keymap.set('n', '<leader>pp', function()
         vim.opt.path:append('~/.config/nvim/')
         vim.cmd('Oil ~/.config/nvim')

@@ -164,7 +164,9 @@ Plugin **claudecode.nvim** pour intégration avec Claude Code via keymaps :
 ### Oil (explorateur)
 | Touche | Action |
 |---|---|
-| `-` | Ouvrir Oil dans le répertoire courant |
+| `-` | Ouvrir Oil dans le répertoire courant (remplace le buffer) |
+| `<leader>o` | Oil en vsplit à gauche du fichier actuel |
+| `<leader>-` | Oil dans un nouvel onglet |
 | `<leader>pp` | Ouvrir `~/.config/nvim` dans Oil |
 | `s` (dans Oil) | Ouvrir en vsplit |
 
@@ -218,19 +220,37 @@ Plugin **claudecode.nvim** pour intégration avec Claude Code via keymaps :
 
 ## Which-key (`lua/plugins/keyhelper.lua`)
 
-Plugin **which-key.nvim** pour afficher l'aide contextuelle des keymaps :
+Plugin **which-key.nvim** pour afficher l'aide contextuelle des keymaps avec icônes :
 
-- **Preset** : modern (design épuré)
+- **Preset** : helix (design épuré)
 - **Délai** : 200ms avant affichage
+- **Icônes** : intégration avec `mini.icons` et `nvim-web-devicons`
+- **Symboles** : breadcrumb (»), separator (➜), group (+), ellipsis (…)
 - **Options** :
   - Marques et registres affichés
   - Vérification orthographe (20 suggestions)
   - Présets activés : operators, motions, text_objects, windows, nav, z, g
-  - Fenêtre sans chevauchement avec padding et titre centré
-  - Largeur min/max : 20–50 colonnes
+  - Fenêtre sans chevauchement avec border double, padding et titre centré
+  - Largeur min/max : 20–60 colonnes
   - Tri : local → order → group → alphanum → mod
 
-**Raccourci** : `<leader>?` affiche l'aide des keymaps du buffer courant.
+**Groupes de keymaps** (`lua/config/which_key_config.lua`) :
+| Préfixe | Groupe | Icône |
+|---|---|---|
+| `<leader>a` | AI/Claude | 󰗎 |
+| `<leader>e` | LSP/Diagnostics | 󰛨 |
+| `<leader>f` | Fuzzy Find | 󰜂 |
+| `<leader>l` | Lang/Formatage | 󰘠 |
+| `<leader>m` | Marques | 📍 |
+| `<leader>o` | Oil Explorer | 📁 |
+| `<leader>p` | Plugins | 📦 |
+| `<leader>r` | Rename/Refactor | 󰕘 |
+| `<leader>t` | Terminal | 󰆍 |
+| `<leader>w` | Windows/Splits | 󰓅 |
+| `<leader>b` | Buffers | 󰕭 |
+| `<leader>?` | Keymaps Help | 󰌒 |
+
+**Raccourci** : `<leader>?` affiche l'aide des keymaps du buffer courant avec icônes.
 
 ---
 

@@ -56,6 +56,9 @@ map('n', '<leader>ts', '<C-W>L')
 -- Presse-papier système
 map('n', '<leader>y', '"+y')
 
+-- Oil (explorateur de fichiers)
+map('n', '<leader>vv', ':splitright<CR> :Oil<CR>', { desc = 'Oil en vsplit à gauche' })
+
 -- Ouvrir configs
 map('n', '<leader>lw', ':tabnew /mnt/c/Users/amett/.wezterm.lua<CR>')
 map('n', '<leader>lv', ':tabnew ~/.config/nvim/init.lua<CR>')

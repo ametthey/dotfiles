@@ -13,4 +13,7 @@ return {
 
   -- Curseurs multiples
   "terryma/vim-multiple-cursors",
+
+  -- Icons
+  "echasnovski/mini.icons",
 }

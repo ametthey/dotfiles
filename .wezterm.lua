@@ -1,0 +1,1 @@
+/home/amett/c/Users/amett/.wezterm.lua

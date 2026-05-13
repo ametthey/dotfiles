@@ -2,10 +2,19 @@ return {
   {
     "folke/which-key.nvim",
     event = "VeryLazy",
+    dependencies = { "echasnovski/mini.icons", "nvim-tree/nvim-web-devicons" },
     opts = {
-      preset = "modern",
+      preset = "helix",
       delay = 200,
       notify = true,
+      icons = {
+        breadcrumb = "»",
+        separator = "➜",
+        group = "+",
+        ellipsis = "…",
+        mappings = true,
+        rules = {},
+      },
       plugins = {
         marks = true,
         registers = true,
@@ -25,14 +34,29 @@ return {
         padding = { 1, 2 },
         title = true,
         title_pos = "center",
+        border = "double",
       },
       layout = {
-        width = { min = 20, max = 50 },
+        width = { min = 20, max = 60 },
         spacing = 3,
       },
       sort = { "local", "order", "group", "alphanum", "mod" },
     },
-    debug = true, -- enable wk.log in the current directory
+    config = function(_, opts)
+      local wk = require("which-key")
+      wk.setup(opts)
+
+      -- Register icon sources (mini.icons first, then nvim-web-devicons)
+      wk.register({
+        icon = {
+          providers = {
+            "mini.icons",
+            "nvim-web-devicons",
+          },
+        },
+      })
+    end,
+    debug = true,
     keys = {
       {
         "<leader>?",
