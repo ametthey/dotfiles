@@ -99,7 +99,7 @@ map('n', 'gi', vim.lsp.buf.implementation)
 
 -- Sessions
 map('n', '<F2>', function()
-  vim.cmd('wa')
+  vim.cmd('wa!')
   vim.cmd('mksession! session-config.vim')
   vim.notify('Session sauvegardée', vim.log.levels.INFO)
 end, { desc = 'Sauvegarder session' })
