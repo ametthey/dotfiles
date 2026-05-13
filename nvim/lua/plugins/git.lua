@@ -1,7 +1,7 @@
 return {
   {
     "tpope/vim-fugitive",
-    cmd = { "Git", "Gstatus", "Gcommit", "Gpush", "Gpull", "Gblame" },
+    lazy = false,
     keys = {
       { "<leader>gs", ":Git<CR>", desc = "Git status" },
       { "<leader>gc", ":Git commit<CR>", desc = "Git commit" },
@@ -9,5 +9,8 @@ return {
       { "<leader>gl", ":Git pull<CR>", desc = "Git pull" },
       { "<leader>gb", ":Git blame<CR>", desc = "Git blame" },
     },
+    config = function()
+      vim.keymap.set("n", "<leader>gd", ":Gdiff<CR>", { noremap = true, silent = true, desc = "Git diff" })
+    end,
   },
 }
