@@ -83,11 +83,19 @@ map('i', '<leader>n', 'nnoremap <leader>')
 map('i', '<leader>c', 'class=""<Left>')
 map('i', '<leader>mount', 'onMounted(() => {})<Left><Left>')
 
+
 -- LSP
 map('n', '<leader>e', vim.diagnostic.open_float)
 map('n', '<leader>r', vim.diagnostic.setloclist)
+map('n', '<leader>rr', vim.lsp.buf.hover)
 map('n', '<leader>en', function() vim.diagnostic.jump({ count = 1 }) end)
 map('n', '<leader>ep', function() vim.diagnostic.jump({ count = -1 }) end)
 map('n', 'gf', vim.lsp.buf.definition)
 map('n', 'gr', vim.lsp.buf.references)
 map('n', 'gi', vim.lsp.buf.implementation)
+
+-- Sessions
+map('n', '<F2>', function()
+  vim.cmd('wa')
+  vim.cmd('mksession! session-config.vim')
+end, { desc = 'Sauvegarder session' })
