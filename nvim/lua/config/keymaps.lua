@@ -3,26 +3,28 @@ vim.g.mapleader = ","
 
 local map = vim.keymap.set
 
--- Mode insertion
-map('i', 'jj', '<Esc>')
-map('n', 'ZZ', ':q<CR>')
-map('n', '<leader>s', function()
-  vim.cmd('luafile %')
-  vim.notify('Config rechargée', vim.log.levels.INFO)
-end)
+-- ===== MODE INSERTION =====
+map('i', 'jj', '<Esc>', { desc = 'Quitter mode insertion' })
+map('i', '<leader>b', 'console.log("");<Left><Left><Left>', { desc = 'Insérer console.log' })
+map('i', '<leader>n', 'nnoremap <leader>', { desc = 'Insérer nnoremap leader' })
+map('i', '<leader>c', 'class=""<Left>', { desc = 'Insérer class=""' })
+map('i', '<leader>mount', 'onMounted(() => {})<Left><Left>', { desc = 'Insérer onMounted' })
 
--- Navigation fenêtres
-map('n', '<leader>wl', '<C-W><C-H>')
-map('n', '<leader>wr', '<C-W><C-L>')
-map('n', '<leader>wb', '<C-W><C-J>')
-map('n', '<leader>wt', '<C-W><C-K>')
-map('n', '<leader>wtr', '<C-W>L')
-map('n', '<leader>wtl', '<C-W>H')
-map('n', '<leader>wtb', '<C-W>J')
-map('n', '<leader>wtt', '<C-W>K')
-map('n', '<leader>wf', '40<C-W>>')
-map('n', '<leader>w>', '10<C-W>>')
-map('n', '<leader>w<', '10<C-W><')
+-- ===== MODE NORMAL - BASICS =====
+map('n', 'ZZ', ':q<CR>', { desc = 'Quitter l\'éditeur' })
+
+-- ===== MODE NORMAL - NAVIGATION FENÊTRES =====
+map('n', '<leader>wl', '<C-W><C-H>', { desc = 'Focus fenêtre gauche' })
+map('n', '<leader>wr', '<C-W><C-L>', { desc = 'Focus fenêtre droite' })
+map('n', '<leader>wb', '<C-W><C-J>', { desc = 'Focus fenêtre bas' })
+map('n', '<leader>wt', '<C-W><C-K>', { desc = 'Focus fenêtre haut' })
+map('n', '<leader>wtr', '<C-W>L', { desc = 'Déplacer fenêtre à droite' })
+map('n', '<leader>wtl', '<C-W>H', { desc = 'Déplacer fenêtre à gauche' })
+map('n', '<leader>wtb', '<C-W>J', { desc = 'Déplacer fenêtre en bas' })
+map('n', '<leader>wtt', '<C-W>K', { desc = 'Déplacer fenêtre en haut' })
+map('n', '<leader>wf', '40<C-W>>', { desc = 'Élargir fenêtre (40 colonnes)' })
+map('n', '<leader>w>', '10<C-W>>', { desc = 'Élargir fenêtre (+10 colonnes)' })
+map('n', '<leader>w<', '10<C-W><', { desc = 'Rétrécir fenêtre (-10 colonnes)' })
 map('n', '<leader>ww', function()
   local current_buf = vim.api.nvim_get_current_buf()
   vim.cmd('tabnew')
@@ -30,74 +32,62 @@ map('n', '<leader>ww', function()
   vim.cmd('tabprevious')
   vim.cmd('close')
   vim.cmd('tabnext')
-end , { noremap = true, silent = true })
+end , { noremap = true, silent = true, desc = 'Buffer dans nouvel onglet' })
 
--- Recherche
-map('n', '<leader>ha', ':set hlsearch<CR>')
-map('n', '<leader>hn', ':set nohlsearch<CR>')
-
--- Formattage
--- Explose un tableau [a, b] → [ + chaque élément sur sa ligne + ]
-map('n', '<leader>lp', [[:.s/\[/[\r/ | s/\]/\r]/ | s/, /,\r/g<CR>]])
--- Remplace chaque ,  (virgule + espace) par , suivi d'un saut de ligne, sur la ligne courante (.).
-map('n', '<leader>lm', [[:.s/, /,\r/g<CR>]])
--- Remplace tous les guillemets doubles " par des guillemets simples ', dans tout le fichier (%).
-map('n', '<leader>lg', [[:%s/"/'/g<CR>]])
--- Remplace tous les guillemets simples " par des guillemets double ', dans tout le fichier (%).
-map('n', '<leader>lf', [[:%s/'/"/g<CR>]])
--- Remplace tous les guillemets doubles " par des guillemets simples ', sur la ligne courante (.),
-map('n', '<leader>lj', [[:.s/"/'/g<CR>]])
--- Remplace tous les guillemets simples " par des guillemets double ', sur la ligne courange (.)
-map('n', '<leader>lk', [[:.s/'/"/g<CR>]])
-
--- Terminal
-map('t', '<Esc>', '<C-\\><C-N>')
-map('n', '<leader>tv', ':vsplit | terminal<CR>i')
-map('n', '<leader>tt', ':tabnew | terminal<CR>i')
-map('n', '<leader>ts', '<C-W>L')
-
--- Presse-papier système
-map('n', '<leader>y', '"+y')
-
--- Oil (explorateur de fichiers)
+-- ===== MODE NORMAL - OIL (EXPLORATEUR) =====
 map('n', '<leader>vv', ':splitright<CR> :Oil<CR>', { desc = 'Oil en vsplit à gauche' })
 
--- Ouvrir configs
-map('n', '<leader>lw', ':tabnew /mnt/c/Users/amett/.wezterm.lua<CR>')
-map('n', '<leader>lv', ':tabnew ~/.config/nvim/init.lua<CR>')
-map('n', '<leader>ll', ':tabnew ~/.config/nvim/lua/plugins/lsp.lua<CR>')
-map('n', '<leader>lb', ':tabnew ~/bash_custom/.bash_aliases<CR>')
-map('n', '<leader>lf', ':tabnew ~/.config/nvim/lua/config/options.lua<CR>')
+-- ===== MODE NORMAL - ÉDITION / FORMATAGE =====
+map('n', '<leader>lp', [[:.s/\[/[\r/ | s/\]/\r]/ | s/, /,\r/g<CR>]], { desc = 'Exploser tableau sur plusieurs lignes' })
+map('n', '<leader>lm', [[:.s/, /,\r/g<CR>]], { desc = 'Sauter ligne après virgule' })
+map('n', '<leader>lg', [[:%s/"/'/g<CR>]], { desc = 'Remplacer " par \' (fichier)' })
+map('n', '<leader>lf', [[:%s/'/"/g<CR>]], { desc = 'Remplacer \' par " (fichier)' })
+map('n', '<leader>lj', [[:.s/"/'/g<CR>]], { desc = 'Remplacer " par \' (ligne)' })
+map('n', '<leader>lk', [[:.s/'/"/g<CR>]], { desc = 'Remplacer \' par " (ligne)' })
+map('n', '<leader>y', '"+y', { desc = 'Copier dans presse-papier système' })
 
--- Buffers
-map('n', '<leader>bo', ':%bd|e#|bd#<CR>', { desc = 'Fermer tous les buffers sauf l\'actif' })
+-- ===== MODE NORMAL - RECHERCHE =====
+map('n', '<leader>ha', ':set hlsearch<CR>', { desc = 'Activer surbrillance recherche' })
+map('n', '<leader>hn', ':set nohlsearch<CR>', { desc = 'Désactiver surbrillance recherche' })
 
--- Lazy (remplace :PlugInstall / :PlugClean)
-map('n', '<leader>pi', ':Lazy sync<CR>')
-map('n', '<leader>pu', ':Lazy clean<CR>')
+-- ===== MODE NORMAL - TERMINAL =====
+map('t', '<Esc>', '<C-\\><C-N>', { desc = 'Quitter mode terminal' })
+map('n', '<leader>tv', ':vsplit | terminal<CR>i', { desc = 'Terminal en vsplit' })
+map('n', '<leader>tt', ':tabnew | terminal<CR>i', { desc = 'Terminal dans nouvel onglet' })
+map('n', '<leader>ts', '<C-W>L', { desc = 'Déplacer terminal à droite' })
 
--- Taboo
-map('n', '<leader>rts', ':TabooRename conf|serve<CR>')
-map('n', '<leader>rtv', ':TabooRename vim<CR>')
+-- ===== MODE NORMAL - PLUGINS =====
+map('n', '<leader>pi', ':Lazy sync<CR>', { desc = 'Lazy sync (install + update + clean)' })
+map('n', '<leader>pu', ':Lazy clean<CR>', { desc = 'Lazy clean (supprimer non listés)' })
+map('n', '<leader>rts', ':TabooRename conf|serve<CR>', { desc = 'Renommer onglet conf|serve' })
+map('n', '<leader>rtv', ':TabooRename vim<CR>', { desc = 'Renommer onglet vim' })
 
--- Snippets insert mode (anciens inoremap <leader>...)
-map('i', '<leader>b', 'console.log("");<Left><Left><Left>')
-map('i', '<leader>n', 'nnoremap <leader>')
-map('i', '<leader>c', 'class=""<Left>')
-map('i', '<leader>mount', 'onMounted(() => {})<Left><Left>')
+-- ===== MODE NORMAL - LSP / DIAGNOSTICS =====
+map('n', '<leader>e', vim.diagnostic.open_float, { desc = 'Afficher diagnostic flottant' })
+map('n', '<leader>r', vim.diagnostic.setloclist, { desc = 'Ouvrir liste diagnostics' })
+map('n', '<leader>rr', vim.lsp.buf.hover, { desc = 'Afficher hover info' })
+map('n', '<leader>en', function() vim.diagnostic.jump({ count = 1 }) end, { desc = 'Diagnostic suivant' })
+map('n', '<leader>ep', function() vim.diagnostic.jump({ count = -1 }) end, { desc = 'Diagnostic précédent' })
+map('n', 'gf', vim.lsp.buf.definition, { desc = 'Aller à la définition' })
+map('n', 'gr', vim.lsp.buf.references, { desc = 'Afficher les références' })
+map('n', 'gw' , vim.lsp.buf.workspace_diagnostics, { desc = 'Diagnostics du workspace' })
 
+-- ===== MODE NORMAL - CONFIG =====
+map('n', '<leader>s', function()
+  vim.cmd('luafile %')
+  vim.notify('Config rechargée', vim.log.levels.INFO)
+end, { desc = 'Recharger fichier Lua courant' })
+map('n', '<leader>lv', ':tabnew ~/.config/nvim/init.lua<CR>', { desc = 'Ouvrir init.lua' })
+map('n', '<leader>ll', ':tabnew ~/.config/nvim/lua/plugins/lsp.lua<CR>', { desc = 'Ouvrir lsp.lua' })
+map('n', '<leader>lo', ':tabnew ~/.config/nvim/lua/config/options.lua<CR>', { desc = 'Ouvrir options.lua' })
+map('n', '<leader>lb', ':tabnew ~/bash_custom/.bash_aliases<CR>', { desc = 'Ouvrir .bash_aliases' })
+map('n', '<leader>lw', ':tabnew /mnt/c/Users/amett/.wezterm.lua<CR>', { desc = 'Ouvrir wezterm.lua' })
 
--- LSP
-map('n', '<leader>e', vim.diagnostic.open_float)
-map('n', '<leader>r', vim.diagnostic.setloclist)
-map('n', '<leader>rr', vim.lsp.buf.hover)
-map('n', '<leader>en', function() vim.diagnostic.jump({ count = 1 }) end)
-map('n', '<leader>ep', function() vim.diagnostic.jump({ count = -1 }) end)
-map('n', 'gf', vim.lsp.buf.definition)
-map('n', 'gr', vim.lsp.buf.references)
-map('n', 'gw' , vim.lsp.buf.workspace_diagnostics)
+-- ===== MODE NORMAL - BUFFERS =====
+map('n', '<leader>bo', ':%bd|e#|bd#<CR>', { desc = 'Fermer tous les buffers sauf actif' })
 
-function ShowAllBuffers()
+-- ===== SESSIONS =====
+local function ShowAllBuffers()
   local lines = {}
   local buffers = vim.api.nvim_list_bufs()
   for _, buf in ipairs(buffers) do
@@ -111,13 +101,12 @@ function ShowAllBuffers()
   vim.notify(table.concat(lines, "\n"), vim.log.levels.INFO)
 end
 
-function ShowEmptyBuffers()
+local function ShowEmptyBuffers()
   local buffers = vim.api.nvim_list_bufs()
   for _, buf in ipairs(buffers) do
     if vim.api.nvim_buf_is_loaded(buf) then
       local name = vim.api.nvim_buf_get_name(buf)
       local line_count = vim.api.nvim_buf_line_count(buf)
-      -- Buffer vide = sans nom et une seule ligne (vide)
       if name == "" and line_count == 1 then
         print(string.format("Buffer vide %d", buf))
       end
@@ -125,12 +114,23 @@ function ShowEmptyBuffers()
   end
 end
 
--- Sessions
 map('n', '<F2>', function()
-  -- pcall(vim.cmd, 'wa!')
   vim.cmd('wa!')
   vim.cmd('mksession! session-config.vim')
   vim.notify('Session sauvegardée', vim.log.levels.INFO)
   ShowAllBuffers()
   ShowEmptyBuffers()
 end, { desc = 'Sauvegarder session' })
+
+-- ===== MODE NORMAL - LOGGING =====
+local log = require("config.log")
+map('n', '<leader>zg', function() log.show_log() end, { desc = 'Afficher fichier log' })
+-- map('n', '<leader>lc', function() log.clear_log() end, { desc = 'Vider le fichier log' })
+
+-- ===== MODE NORMAL - FZF COMMANDS =====
+map('n', '<leader>f',  ':GFiles<CR>')
+map('n', '<leader>ff', ':Files<CR>')
+map('n', '<leader>fb', ':Buffers<CR>')
+map('n', '<leader>fa', ':Ag<CR>')
+map('n', '<leader>fr', ':Rg<CR>')
+map('n', '<leader>fc', ':Commands', { desc = 'FZF Commands' })
