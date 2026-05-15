@@ -4,7 +4,13 @@ return {
     dependencies = { "nvim-tree/nvim-web-devicons" },
     config = function()
       require("oil").setup({
-        delete_to_trash = true,
+        -- columns = {
+          -- "icons",
+          -- "permissions",
+          -- "size",
+          -- "mtime",
+        -- },
+        delete_to_trash = false,
         keymaps = {
           ["s"] = { "actions.select", opts = { vertical = true }, desc = "Ouvrir en vsplit" },
           ["W"] = {
@@ -34,47 +40,100 @@ return {
   -- Recherche floue
   {
     "junegunn/fzf",
+    dependencies = { 'junegunn/fzf.vim' },
     build = function() vim.fn.call("fzf#install", {}) end,
   },
   {
     "junegunn/fzf.vim",
     config = function()
-      vim.env.FZF_DEFAULT_OPTS = "--bind alt-a:abort "
-      -- vim.env.FZF_DEFAULT_COMMAND = ''
-
+    -- local darkColors = {
+    --       none = {'none', 'none'},
+    --       base02 = {'#073642',23},
+    --       red = {'#dc322f',203},
+    --       green = {'#859900',142},
+    --       yellow = {'#b58900',178},
+    --       blue = {'#268bd2',38},
+    --       magenta = {'#d33682',169},
+    --       cyan = {'#2aa198',37},
+    --       base2 = {'#eee8d5',230},
+    --       base03 = {'#002b36',23},
+    --       back = {'#002b36',23},
+    --       orange = {'#cb4b16',166},
+    --       base01 = {'#586e75',102},
+    --       base00 = {'#657b83',103},
+    --       base0 = {'#839496',145},
+    --       violet = {'#6c71c4',104},
+    --       base1 = {'#93a1a1',145},
+    --       base3 = {'#fdf6e3',231},
+    --       err_bg = {'#fdf6e3',231}
+    --    }
+      vim.env.FZF_DEFAULT_OPTS ="--bind 'alt-a:abort' --header='Press CTRL-R to reload'"
       vim.g.fzf_action = {
         ["alt-t"] = "tab split",
         ["alt-s"] = "split",
         ["alt-v"] = "vsplit",
       }
+      vim.g.fzf_layout = { window = { width = 0.8, height = 0.8 } }
 
-      vim.g.fzf_layout = { window = { width = 0.3, height = 0.7 } }
-
+      vim.g.fzf_colors = {
+        [ 'fg' ] = {'CurSearch','fg'},
+        [ 'bg' ] = { 'bg', 'Normal' },
+        [ 'query' ] = { 'fg', 'Comment' },
+        [ 'hl' ] = { 'fg', 'Comment' },
+        [ 'fg+' ] = { 'fg', 'CursorLine', 'CursorColumn', 'Normal' },
+        [ 'bg+' ] = { 'bg', 'CursorLine', 'CursorColumn' },
+        [ 'hl+' ] = { 'fg', 'Statement' },
+        [ 'info' ] = { 'NvimDarkGrey1', 'PreProc' },
+        [ 'preview-fg' ] = { 'NvimDarkGrey1', 'PreProc' },
+        [ 'preview-bg' ] = { 'NvimLightYellow', 'PreProc' },
+        [ 'border' ] = { 'bg', 'Ignore' },
+        [ 'prompt' ] = { 'fg', 'Conditional' },
+        [ 'pointer' ] = { 'fg', 'Exception' },
+        [ 'marker' ] = { 'fg', 'Keyword' },
+        [ 'spinner' ] = { 'fg', 'Label' },
+        [ 'header' ] = {'CurSearch'},
+      }
 
       -- Commande personnalisée qui utilise le layout
-      -- vim.api.nvim_create_user_command('FilC', function()
-      --   local opts = vim.fn['fzf#vim#with_preview']()
-      --   opts = vim.tbl_extend('force', opts, {
-      --     window = { width = 0.9, height = 0.9, border = 'rounded' },
-      --     ['--with-nth'] = '1.2',
-      --     ['--delimiter'] = '\t',
-      --     ['--nth'] = '1',
-      --     ['--preview'] = 'echo ${1}',
-      --     ['--layout'] = 'reverse',
-      --     ['--info'] = 'inline',
-      --     ['--header'] = 'header',
-      --   })
-      --   vim.fn['fzf#vim#commands'](opts)
-      -- end, {})
+      vim.api.nvim_create_user_command('FilC', function()
+        local opts = vim.fn'fzf#vim#with_preview'()
+        opts = vim.tbl_extend('force', opts, {
+          window = { width = 0.9, height = 0.9, border = 'rounded' },
+          ['--with-nth'] = '1.2',
+          ['--delimiter'] = '\t',
+          ['--nth'] = '1',
+          ['--preview'] = 'echo ${1}',
+          ['--layout'] = 'reverse',
+          ['--info'] = 'inline',
+          ['--header'] = 'header',
+        })
+        vim.fn['fzf#vim#commands'](opts)
+      end, {})
 
-      -- Custom
+      -- Custom: affiche l'historique des commandes avec FZF
+      local function get_commands()
+        local hist_num = vim.fn.histnr("cmd")
+        local lines = {}
+        for i = 1, hist_num do
+          table.insert(lines, vim.fn.histget("cmd", i))
+        end
+        return lines
+      end
+
       local function toggle_cmd()
-      vim.fn['fzf#run'](vim.fn['fzf#vim#with_preview']({
-        sink = function()
-          vim.notify('ça fonctionne ?' ,vim.log.levels.WARN)
-        end,
-        options = '--preview --layout=reverse --info=default --pointer="=>" ',
-        window = { width = 0.5, height = 0.6, border = 'rounded' },
+        local commands = get_commands()
+        if #commands == 0 then
+          vim.notify('Aucune commande dans l\'historique', vim.log.levels.WARN)
+          return
+        end
+        vim.fn['fzf#run'](vim.fn['fzf#vim#with_preview']({
+          source = 'ls',
+          sink = ':e',
+          opts = "--layout=reverse --info=inline " ..
+                 "--border --padding 1,2 " ..
+                 "--preview 'Voici le fichier' " ..
+                 "--color 'preview-fg:NvimLightYellow'",
+          window = { width = 0.8, height = 0.9 },
         }))
       end
 
@@ -129,13 +188,23 @@ return {
             end
           end,
           options = '--preview "sed -n {1}p ' .. vim.fn.expand('%') .. '"',
-          window = { width = 0.5, height = 0.6, border = 'rounded' },
+          window = { width = 0.8, height = 0.8, border = 'rounded' },
         }))
       end
 
       vim.keymap.set('n', 'g0', toggle_toc, { desc = 'Afficher table des matières (.txt)' })
       vim.keymap.set('n', 'g9', toggle_cmd, { desc = 'Afficher les commandes' })
 
+    end,
+  },
+  {
+    'gfanto/fzf-lsp.nvim',
+    lazy = false,
+    dependencies = {
+     'nvim-lua/plenary.nvim'
+    },
+    config = function()
+      local fzf_lsp = require("fzf_lsp")
     end,
   },
 }
