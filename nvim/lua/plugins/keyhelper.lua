@@ -37,7 +37,7 @@ return {
         border = "double",
       },
       layout = {
-        width = { min = 20, max = 60 },
+        width = { min = 20, max = 160 },
         spacing = 3,
       },
       sort = { "local", "order", "group", "alphanum", "mod" },

@@ -4,7 +4,9 @@ return {
     "ishan9299/nvim-solarized-lua",
     priority = 1000,
     config = function()
-      vim.cmd.colorscheme("solarized-flat")
+      vim.cmd.colorscheme("solarized-high")
+      vim.g.solarized_italics = 1
+      vim.g.solarized_diffmode = 'normal'
     end,
   },
 

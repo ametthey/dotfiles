@@ -1,12 +1,15 @@
 {
   "permissions": {
     "allow": [
+      "Bash",
       "Bash(git *)",
+      "Bash(rm *)",
       "Read",
       "Edit"
     ]
   },
   "model": "haiku",
-  "effortLevel": "low",
-  "outputStyle": "Proactive"
+  "outputStyle": "Proactive",
+  "spinnerTipsEnabled": false,
+  "effortLevel": "low"
 }

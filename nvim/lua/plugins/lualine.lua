@@ -18,12 +18,12 @@ return {
         },
         tabline = {
           lualine_a = {
-            "Les Buffers",
+            "LES BUFFERS",
             "buffers",
           },
           lualine_z = {
             "tabs",
-            "Les Tabs",
+            "LES TABS",
           },
         },
       })

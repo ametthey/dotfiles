@@ -41,6 +41,50 @@ Pour ajouter un plugin : créer ou modifier un fichier dans `lua/plugins/` et re
 
 ---
 
+## Logging des erreurs (`lua/config/log.lua`)
+
+Module de logging personnalisé pour la configuration Neovim. Tous les logs sont écrits dans :
+```
+~/.local/share/nvim/nvim_errors.log
+```
+
+### Utilisation en Lua
+
+```lua
+local log = require("config.log")
+
+log.error("Message d'erreur")    -- Écrit [YYYY-MM-DD HH:MM:SS] ERROR: ...
+log.warn("Avertissement")        -- Écrit [YYYY-MM-DD HH:MM:SS] WARN: ...
+log.info("Information")          -- Écrit [YYYY-MM-DD HH:MM:SS] INFO: ...
+```
+
+Chaque appel affiche aussi une notification dans Neovim (❌ / ⚠️ / ℹ️ ) en haut à droite.
+
+### Keymaps
+| Touche | Action |
+|---|---|
+| `<leader>lg` | Afficher et éditer le fichier log |
+| `<leader>lc` | Vider le fichier log |
+
+### Exemple d'intégration
+Dans un plugin, capturez les erreurs et loggez-les :
+```lua
+local log = require("config.log")
+
+local function setup_plugin()
+  local ok, err = pcall(function()
+    -- code du plugin
+  end)
+  if not ok then
+    log.error("Erreur setup plugin: " .. tostring(err))
+  else
+    log.info("Plugin configuré avec succès")
+  end
+end
+```
+
+---
+
 ## LSP (`lua/plugins/lsp.lua`)
 
 ### Serveurs installés via Mason

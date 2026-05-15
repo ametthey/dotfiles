@@ -1,29 +1,12 @@
 return {
   {
-    "stevearc/oil.nvim",
+ "stevearc/oil.nvim",
     dependencies = { "nvim-tree/nvim-web-devicons" },
     config = function()
       require("oil").setup({
-        -- columns = {
-          -- "icons",
-          -- "permissions",
-          -- "size",
-          -- "mtime",
-        -- },
         delete_to_trash = false,
         keymaps = {
           ["s"] = { "actions.select", opts = { vertical = true }, desc = "Ouvrir en vsplit" },
-          ["W"] = {
-            callback = function()
-              local oil = require("oil")
-              local entry = oil.get_cursor_entry()
-              if not entry then return end
-              local path = oil.get_current_dir() .. entry.name
-              local win_path = vim.fn.system("wslpath -w " .. vim.fn.shellescape(path)):gsub("\n", "")
-              vim.fn.jobstart({ "explorer.exe", "/select," .. win_path }, { detach = true })
-            end,
-            desc = "Ouvrir dans l'explorateur Windows",
-          },
         },
         use_default_keymaps = true,
       })

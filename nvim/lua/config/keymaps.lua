@@ -38,12 +38,12 @@ end , { noremap = true, silent = true, desc = 'Buffer dans nouvel onglet' })
 map('n', '<leader>vv', ':splitright<CR> :Oil<CR>', { desc = 'Oil en vsplit à gauche' })
 
 -- ===== MODE NORMAL - ÉDITION / FORMATAGE =====
-map('n', '<leader>lp', [[:.s/\[/[\r/ | s/\]/\r]/ | s/, /,\r/g<CR>]], { desc = 'Exploser tableau sur plusieurs lignes' })
-map('n', '<leader>lm', [[:.s/, /,\r/g<CR>]], { desc = 'Sauter ligne après virgule' })
-map('n', '<leader>lg', [[:%s/"/'/g<CR>]], { desc = 'Remplacer " par \' (fichier)' })
-map('n', '<leader>lf', [[:%s/'/"/g<CR>]], { desc = 'Remplacer \' par " (fichier)' })
-map('n', '<leader>lj', [[:.s/"/'/g<CR>]], { desc = 'Remplacer " par \' (ligne)' })
-map('n', '<leader>lk', [[:.s/'/"/g<CR>]], { desc = 'Remplacer \' par " (ligne)' })
+-- map('n', '<leader>lp', [[:.s/\[/[\r/ | s/\]/\r]/ | s/, /,\r/g<CR>]], { desc = 'Exploser tableau sur plusieurs lignes' })
+-- map('n', '<leader>lm', [[:.s/, /,\r/g<CR>]], { desc = 'Sauter ligne après virgule' })
+-- map('n', '<leader>lg', [[:%s/"/'/g<CR>]], { desc = 'Remplacer " par \' (fichier)' })
+-- map('n', '<leader>lf', [[:%s/'/"/g<CR>]], { desc = 'Remplacer \' par " (fichier)' })
+-- map('n', '<leader>lj', [[:.s/"/'/g<CR>]], { desc = 'Remplacer " par \' (ligne)' })
+-- map('n', '<leader>lk', [[:.s/'/"/g<CR>]], { desc = 'Remplacer \' par " (ligne)' })
 map('n', '<leader>y', '"+y', { desc = 'Copier dans presse-papier système' })
 
 -- ===== MODE NORMAL - RECHERCHE =====
@@ -71,17 +71,66 @@ map('n', '<leader>ep', function() vim.diagnostic.jump({ count = -1 }) end, { des
 map('n', 'gf', vim.lsp.buf.definition, { desc = 'Aller à la définition' })
 map('n', 'gr', vim.lsp.buf.references, { desc = 'Afficher les références' })
 map('n', 'gw' , vim.lsp.buf.workspace_diagnostics, { desc = 'Diagnostics du workspace' })
+map('n', 'gS' , vim.diagnostic.show, { desc = 'show' })
 
 -- ===== MODE NORMAL - CONFIG =====
-map('n', '<leader>s', function()
-  vim.cmd('luafile %')
-  vim.notify('Config rechargée', vim.log.levels.INFO)
-end, { desc = 'Recharger fichier Lua courant' })
+local function reload_config()
+  local modules = {
+    "config.options",
+    "config.keymaps",
+    "config.lazy",
+    "config.autocmds",
+    "config.log",
+    "plugins.claude",
+    "plugins.cmp",
+   'plugins.editor',
+   'plugins.git',
+   'plugins.keyhelper',
+   'plugins.lsp',
+   'plugins.lualine',
+   'plugins.nav',
+   'plugins.tools',
+   'plugins.treesitter',
+   'plugins.ui',
+  }
+
+  for _, module in ipairs(modules) do
+    package.loaded[module] = nil
+  end
+
+  local ok, err = pcall(function()
+    require("config.options")
+    require("config.keymaps")
+    require("config.autocmds")
+    require("config.log")
+    require("plugins.claude")
+    require("plugins.cmp")
+   require('plugins.editor')
+   require('plugins.git')
+   require('plugins.keyhelper')
+   require('plugins.lsp')
+   require('plugins.lualine')
+   require('plugins.nav')
+   require('plugins.tools')
+   require('plugins.treesitter')
+   require('plugins.ui')
+  end)
+
+  if ok then
+    vim.notify("✓ Config rechargée", vim.log.levels.DEBUG)
+  else
+    vim.notify("✗ Erreur: " .. tostring(err), vim.log.levels.ERROR)
+  end
+end
+
+map('n', '<leader>s', reload_config, { desc = 'Recharger la config complète' })
 map('n', '<leader>lv', ':tabnew ~/.config/nvim/init.lua<CR>', { desc = 'Ouvrir init.lua' })
 map('n', '<leader>ll', ':tabnew ~/.config/nvim/lua/plugins/lsp.lua<CR>', { desc = 'Ouvrir lsp.lua' })
 map('n', '<leader>lo', ':tabnew ~/.config/nvim/lua/config/options.lua<CR>', { desc = 'Ouvrir options.lua' })
+map('n', '<leader>loh', ':tabnew ~/.config/nvim/lua/config/options.lua<CR><cmd>10<CR>', { desc = 'Ouvrir options.lua à la ligne 10' })
 map('n', '<leader>lb', ':tabnew ~/bash_custom/.bash_aliases<CR>', { desc = 'Ouvrir .bash_aliases' })
-map('n', '<leader>lw', ':tabnew /mnt/c/Users/amett/.wezterm.lua<CR>', { desc = 'Ouvrir wezterm.lua' })
+map('n', '<leader>lw', ':tabnew /home/amett/c/Users/amett/.wezterm.lua<CR>', { desc = 'Ouvrir wezterm.lua' })
+map('n', '<leader>lm', 'cd /home/amett/c/Users/amett/.config/.wezterm<CR>', { desc = 'Ouvrir les modules wezterm' })
 
 -- ===== MODE NORMAL - BUFFERS =====
 map('n', '<leader>bo', ':%bd|e#|bd#<CR>', { desc = 'Fermer tous les buffers sauf actif' })
@@ -134,3 +183,46 @@ map('n', '<leader>fb', ':Buffers<CR>')
 map('n', '<leader>fa', ':Ag<CR>')
 map('n', '<leader>fr', ':Rg<CR>')
 map('n', '<leader>fc', ':Commands', { desc = 'FZF Commands' })
+
+-- wk.add({
+--   -- Leader key groups with icons
+--   { "<leader>wa", group = "󰗎 AI/Claude", icon = "󰗎" },
+--   { "<leader>we", group = "  LSP/Diags", icon = "" },
+--   { "<leader>wf", group = "  Fuzzy Find", icon = "" },
+--   { "<leader>wl", group = "  Lang/Formatage", icon = "" },
+--   { "<leader>wm", group = "📍 Marques", icon = "📍" },
+--   { "<leader>wo", group = "  Oil Explorer", icon = "" },
+--   { "<leader>wp", group = "  Plugins", icon = "" },
+--   { "<leader>wr", group = "  Rename/Refactor", icon = "" },
+--   { "<leader>wt", group = "  Terminal", icon = "" },
+--   { "<leader>ww", group = "  Windows/Splits", icon = "" },
+--   { "<leader>wh", group = " Search Highlight", icon = "" },
+--   { "<leader>wy", group = "  Copy/Paste", icon = "" },
+--   { "<leader>wb", group = "  Buffers", icon = "" },
+--   { "<leader>w?", group = " Keymaps Help", icon = "" },
+-- })
+
+
+
+
+
+
+
+
+
+
+
+-- ===== COMMANDS =====
+vim.api.nvim_create_user_command('Mes', function()
+  vim.cmd('redir @a')
+  vim.cmd('silent messages')
+  vim.cmd('redir END')
+  vim.fn.setreg('a', vim.fn.getreg('a'))
+  local messages = vim.fn.getreg('a')
+  vim.notify(messages, vim.log.levels.INFO)
+end, {})
+
+-- ===== HELP  =====
+vim.keymap.set("n", "<leader>h", function()
+   vim.cmd("help " .. vim.fn.expand("<cword>"))
+end, { desc = "Help for word under cursor" })

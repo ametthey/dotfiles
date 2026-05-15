@@ -28,5 +28,15 @@ return {
       -- map('n', '<leader>mn', 'm]', { desc = "Marque suivante" })
       -- map('n', '<leader>mp', 'm[', { desc = "Marque précédente" })
     end,
-  }
+  },
+  "stevearc/conform.nvim",
+    optional = true,
+    ---@module "conform"
+    ---@type conform.FormatOpts
+    opts = {
+      formatters_by_ft = {
+        -- * matches all filetypes
+        ["*"] = { "trim_whitespace" },
+    },
+  },
 }
