@@ -24,11 +24,18 @@ return {
       local cmp = require("cmp")
       local luasnip = require("luasnip")
 
+      -- SOURCES CMP — Ordre de priorité: LSP > Snippets > Buffer > Lazydev > Path
+      -- Affichage: [SOURCE] label (couleur spécifique pour chaque source)
       -- Couleurs personnalisées pour chaque source
+      -- LSP — Suggestions du Language Server (TypeScript, Vue, Lua, etc.)
       vim.api.nvim_set_hl(0, "CmpItemMenuLSP", { fg = "#f7768e", bg = "NONE" })
+      -- Snippet — Expansions de code (friendly-snippets format VSCode)
       vim.api.nvim_set_hl(0, "CmpItemMenuSnippet", { fg = "#9ece6a", bg = "NONE" })
+      -- Buffer — Mots du buffer courant
       vim.api.nvim_set_hl(0, "CmpItemMenuBuffer", { fg = "#bb9af7", bg = "NONE" })
+      -- Lazydev — Autocomplétion APIs Neovim (vim.lsp, vim.api, etc.)
       vim.api.nvim_set_hl(0, "CmpItemMenuLazydev", { fg = "#7dcfff", bg = "NONE" })
+      -- Path — Chemins de fichiers
       vim.api.nvim_set_hl(0, "CmpItemMenuPath", { fg = "#e0af68", bg = "NONE" })
 
       -- Configuration nvim-cmp
@@ -42,11 +49,44 @@ return {
           end,
         },
         mapping = cmp.mapping.preset.insert({
+          -- KEYMAPS NVIM-CMP — Activation: mode insertion ou snippets
+          -- Ces keymaps ne fonctionnent que quand le menu cmp est ouvert
+          -- (sauf <Tab> qui fonctionne aussi pour les snippets)
+
+          -- <C-h> — Déclencher la complétion manuellement
+          -- Utilité: Ouvrir le menu cmp si autocomplétion inactive
+          -- Contexte: Mode insertion
           ["<C-h>"]   = cmp.mapping.complete(),
+
+          -- <CR> (Return/Enter) — Confirmer et insérer la sélection
+          -- Utilité: Valider le choix et insérer dans le buffer
+          -- Comportement: select = true → auto-sélectionne le premier item
+          -- Contexte: Menu cmp ouvert
           ["<CR>"]      = cmp.mapping.confirm({ select = true }),
+
+          -- <C-e> — Annuler/Fermer le menu cmp
+          -- Utilité: Abandonner la complétion sans insérer
+          -- Contexte: Menu cmp ouvert, retour au texte inchangé
           ["<C-e>"]     = cmp.mapping.abort(),
+
+          -- <C-n> — Sélectionner l'élément SUIVANT
+          -- Utilité: Navigator vers le bas dans la liste de complétion
+          -- Contexte: Menu cmp ouvert
           ["<C-n>"]     = cmp.mapping.select_next_item(),
+
+          -- <C-p> — Sélectionner l'élément PRÉCÉDENT
+          -- Utilité: Naviguer vers le haut dans la liste de complétion
+          -- Contexte: Menu cmp ouvert
           ["<C-p>"]     = cmp.mapping.select_prev_item(),
+
+          -- <Tab> — Logique intelligente (snippet ou indentation)
+          -- Utilité 1: Si snippet est expandable → étendre/sauter
+          -- Utilité 2: Si pas de snippet → fallback (Tab normal)
+          -- Contexte: Mode insertion (i) ou snippet (s)
+          -- Comportement: luasnip.expand_or_jump() détecte:
+          --   - Début de snippet → étendre
+          --   - Placeholder actif → sauter au suivant
+          --   - Fin de snippet → retour Tab normal
           ["<Tab>"]     = cmp.mapping(function(fallback)
             if luasnip.expand_or_jumpable() then
               luasnip.expand_or_jump()
