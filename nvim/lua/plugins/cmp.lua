@@ -1,3 +1,7 @@
+-- Autocomplétion (nvim-cmp) — Neovim API: vim.lsp.completion, vim.opt.completefunc
+-- Moteur de complétion moderne remplaçant vim-autocomplpopup (acp)
+-- Docs Vim: :help complete-functions, :help ins-completion
+-- Docs Neovim: :help lsp-completion
 return {
   {
     "L3MON4D3/LuaSnip",
@@ -27,6 +31,10 @@ return {
       vim.api.nvim_set_hl(0, "CmpItemMenuLazydev", { fg = "#7dcfff", bg = "NONE" })
       vim.api.nvim_set_hl(0, "CmpItemMenuPath", { fg = "#e0af68", bg = "NONE" })
 
+      -- Configuration nvim-cmp
+      -- snippet.expand: intègre LuaSnip pour l'expansion des snippets LSP
+      -- Vim equivalent: vim-snipmate ou vim-snips
+      -- Neovim: :help cmp.config.sources
       cmp.setup({
         snippet = {
           expand = function(args)
