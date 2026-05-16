@@ -97,6 +97,11 @@ map('n', 'gf', vim.lsp.buf.definition)
 map('n', 'gr', vim.lsp.buf.references)
 map('n', 'gw' , vim.lsp.buf.workspace_diagnostics)
 
+-- CMP & LSP Help — Fenêtre popup interactive
+map('n', '<leader>?c', function()
+  require("config.cmp_help").show()
+end, { desc = 'Afficher l\'aide CMP & LSP' })
+
 function ShowAllBuffers()
   local lines = {}
   local buffers = vim.api.nvim_list_bufs()

@@ -1,12 +1,26 @@
 {
   "permissions": {
     "allow": [
+      "Bash",
       "Bash(git *)",
+      "Bash(rm *)",
       "Read",
-      "Edit"
+      "Edit",
+      "WebSearch"
     ]
   },
   "model": "haiku",
-  "effortLevel": "low",
-  "outputStyle": "Proactive"
+<<<<<<< HEAD
+=======
+  "skillOverrides": {
+    "command-creator": "name-only",
+    "wezterm": "name-only",
+    "zsh": "user-invocable-only",
+    "neovim": "name-only",
+    "neovim-config": "name-only"
+  },
+>>>>>>> worktree-add-vim-neovim-docs
+  "outputStyle": "Proactive",
+  "spinnerTipsEnabled": false,
+  "effortLevel": "low"
 }
