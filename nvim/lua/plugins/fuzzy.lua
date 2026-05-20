@@ -1,0 +1,23 @@
+-- local X = {}
+-- function X.delete_buffers()
+--    local buffers = vim.fn.execute('ls')
+--
+--    local function delete_selected(lines)
+--       for _, line in ipairs(lines) do
+--          local buf_id = vim.fn.split(line)[1]
+--          vim.fn.execute('bwipeout ' .. buf_id)
+--       end
+--    end
+--    X.spec = {
+--       source = vim.split(buffers, '\n'),
+--       sink_star = delete_selected,
+--       options = {
+--          '--multi',
+--          '--reverse',
+--          '--bind', 'alt-x:toggle',
+--          '--bind', 'alt-d:select-all+accept',
+--       },
+--    }
+--    vim.fn['fzf#run'](vim.fn['fzf#wrap']('delete-buffers', X.spec))
+-- end
+-- return X
